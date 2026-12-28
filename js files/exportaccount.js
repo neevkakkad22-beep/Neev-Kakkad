@@ -6,10 +6,32 @@ import path from "path";
 
 dotenv.config({ path: "C:/database/.env" });
 
-async function exportAccount() {
+async function importAccountPayment() {
   let db;
 
   try {
+    const filePath = path.join(
+      "json files",
+      "accountpayment.json"
+    );
+
+    const jsonData = JSON.parse(
+      await fs.readFile(filePath, "utf8")
+    );
+
+    if (
+      jsonData.table !== "accountpayment" ||
+      !Array.isArray(jsonData.rows)
+    ) {
+      throw new Error("Invalid accountpayment.json file");
+    }
+
+    const rows = jsonData.rows;
+
+    if (rows.length === 0) {
+      throw new Error("No account payment records found");
+    }
+
     db = await mysql.createConnection({
       host: process.env.DB_HOST,
       user: process.env.DB_USER,
@@ -17,80 +39,67 @@ async function exportAccount() {
       database: process.env.MYSQL_DB_NAME
     });
 
-    // Fetch all columns except id
-    const [rows] = await db.execute(`
-      SELECT
-        parentid,
-        name,
-        code,
-        tags,
-        type,
-        industry,
-        website,
-        phone,
-        email,
-        currency,
-        paymentterm,
-        creditlimit,
-        socialmedia,
-        description,
-        customdata,
-        createdon,
-        createdby,
-        modifiedon,
-        modifiedby,
-        status,
-        CustomFields,
-        refrence,
-        isdeleted,
-        termsconditions,
-        owner
-      FROM account
-    `);
+    await db.beginTransaction();
 
-    // Get current date and time
-    const now = new Date();
+    const columns = [
+      "accountid",
+      "salesorderid",
+      "paymentdate",
+      "amount",
+      "paymentmethod",
+      "referencenumber",
+      "notes",
+      "createdon",
+      "createdby",
+      "modifiedon",
+      "modifiedby"
+    ];
 
-    const createdOnTime =
-      now.getFullYear() + "-" +
-      String(now.getMonth() + 1).padStart(2, "0") + "-" +
-      String(now.getDate()).padStart(2, "0") + " " +
-      String(now.getHours()).padStart(2, "0") + ":" +
-      String(now.getMinutes()).padStart(2, "0") + ":" +
-      String(now.getSeconds()).padStart(2, "0");
+    const columnNames = columns
+      .map(column => `\`${column}\``)
+      .join(", ");
 
-    // Update records before export
-    const updatedRows = rows.map(row => ({
-      ...row,
-      createdby: null,
-      modifiedby: null,
-      createdon: createdOnTime
-    }));
+    const placeholders = columns
+      .map(() => "?")
+      .join(", ");
 
-    const jsonData = {
-      table: "account",
-      rows: updatedRows
-    };
-   const filePath = path.join(
-      
-      "json files",
-      "option.json"
-    );
-    await fs.writeFile(
-      filePath,
-      JSON.stringify(jsonData, null, 2),
-      "utf8"
-    );
+    const sql = `
+      INSERT INTO accountpayment (${columnNames})
+      VALUES (${placeholders})
+    `;
 
-    console.log("Account JSON created successfully!");
-    console.log("Total records:", updatedRows.length);
-    console.log("JSON creation date:", createdOnTime);
+    for (const row of rows) {
+      if (row.accountid == null) {
+        throw new Error("Account ID is required");
+      }
+
+      const values = columns.map(column => {
+        if (
+          column === "createdby" ||
+          column === "modifiedby"
+        ) {
+          return null;
+        }
+
+        return row[column] ?? null;
+      });
+
+      await db.execute(sql, values);
+    }
+
+    await db.commit();
+
+    console.log("Account Payment data imported successfully!");
+    console.log("Total records imported:", rows.length);
 
   } catch (error) {
-    console.log("Export Error:", error.message);
+    if (db) await db.rollback();
+
+    console.log("Import Error:", error.message);
+
   } finally {
     if (db) await db.end();
   }
 }
 
-exportAccount();
+importAccountPayment();

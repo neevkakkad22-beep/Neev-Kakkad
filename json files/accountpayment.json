@@ -1,0 +1,57 @@
+{
+  "table": "accountpayment",
+  "rows": [
+    {
+      "accountid": 6537,
+      "salesorderid": null,
+      "paymentdate": "2026-09-30T18:30:00.000Z",
+      "amount": "10000.00",
+      "paymentmethod": null,
+      "referencenumber": "eyefgeygd",
+      "notes": "ereerer",
+      "createdon": "2026-12-28 18:33:20",
+      "createdby": null,
+      "modifiedon": "2026-10-01T22:27:55.000Z",
+      "modifiedby": null
+    },
+    {
+      "accountid": 6539,
+      "salesorderid": null,
+      "paymentdate": "2026-09-30T18:30:00.000Z",
+      "amount": "6000.00",
+      "paymentmethod": null,
+      "referencenumber": "ISI0009",
+      "notes": "ISI income ",
+      "createdon": "2026-12-28 18:33:20",
+      "createdby": null,
+      "modifiedon": null,
+      "modifiedby": null
+    },
+    {
+      "accountid": 6537,
+      "salesorderid": null,
+      "paymentdate": "2026-09-29T18:30:00.000Z",
+      "amount": "10000.00",
+      "paymentmethod": null,
+      "referencenumber": "eyefgeygd",
+      "notes": "ereerer",
+      "createdon": "2026-12-28 18:33:20",
+      "createdby": null,
+      "modifiedon": "2026-10-01T16:57:55.000Z",
+      "modifiedby": null
+    },
+    {
+      "accountid": 6539,
+      "salesorderid": null,
+      "paymentdate": "2026-09-29T18:30:00.000Z",
+      "amount": "6000.00",
+      "paymentmethod": null,
+      "referencenumber": "ISI0009",
+      "notes": "ISI income ",
+      "createdon": "2026-12-28 18:33:20",
+      "createdby": null,
+      "modifiedon": null,
+      "modifiedby": null
+    }
+  ]
+}
