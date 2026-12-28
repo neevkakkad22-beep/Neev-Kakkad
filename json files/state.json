@@ -1,0 +1,311 @@
+{
+  "table": "state",
+  "rows": [
+    {
+      "name": "Andhra Pradesh",
+      "countryid": 99,
+      "active": 1,
+      "createdon": "2026-12-28 16:05:06",
+      "createdby": null,
+      "modifiedon": null,
+      "modifiedby": null
+    },
+    {
+      "name": "Arunachal Pradesh",
+      "countryid": 99,
+      "active": 1,
+      "createdon": "2026-12-28 16:05:06",
+      "createdby": null,
+      "modifiedon": null,
+      "modifiedby": null
+    },
+    {
+      "name": "Assam",
+      "countryid": 99,
+      "active": 1,
+      "createdon": "2026-12-28 16:05:06",
+      "createdby": null,
+      "modifiedon": null,
+      "modifiedby": null
+    },
+    {
+      "name": "Bihar",
+      "countryid": 99,
+      "active": 1,
+      "createdon": "2026-12-28 16:05:06",
+      "createdby": null,
+      "modifiedon": null,
+      "modifiedby": null
+    },
+    {
+      "name": "Chhattisgarh",
+      "countryid": 99,
+      "active": 1,
+      "createdon": "2026-12-28 16:05:06",
+      "createdby": null,
+      "modifiedon": null,
+      "modifiedby": null
+    },
+    {
+      "name": "Goa",
+      "countryid": 99,
+      "active": 1,
+      "createdon": "2026-12-28 16:05:06",
+      "createdby": null,
+      "modifiedon": null,
+      "modifiedby": null
+    },
+    {
+      "name": "Gujarat",
+      "countryid": 99,
+      "active": 1,
+      "createdon": "2026-12-28 16:05:06",
+      "createdby": null,
+      "modifiedon": null,
+      "modifiedby": null
+    },
+    {
+      "name": "Haryana",
+      "countryid": 99,
+      "active": 1,
+      "createdon": "2026-12-28 16:05:06",
+      "createdby": null,
+      "modifiedon": null,
+      "modifiedby": null
+    },
+    {
+      "name": "Himachal Pradesh",
+      "countryid": 99,
+      "active": 1,
+      "createdon": "2026-12-28 16:05:06",
+      "createdby": null,
+      "modifiedon": null,
+      "modifiedby": null
+    },
+    {
+      "name": "Jharkhand",
+      "countryid": 99,
+      "active": 1,
+      "createdon": "2026-12-28 16:05:06",
+      "createdby": null,
+      "modifiedon": null,
+      "modifiedby": null
+    },
+    {
+      "name": "Karnataka",
+      "countryid": 99,
+      "active": 1,
+      "createdon": "2026-12-28 16:05:06",
+      "createdby": null,
+      "modifiedon": null,
+      "modifiedby": null
+    },
+    {
+      "name": "Kerala",
+      "countryid": 99,
+      "active": 1,
+      "createdon": "2026-12-28 16:05:06",
+      "createdby": null,
+      "modifiedon": null,
+      "modifiedby": null
+    },
+    {
+      "name": "Madhya Pradesh",
+      "countryid": 99,
+      "active": 1,
+      "createdon": "2026-12-28 16:05:06",
+      "createdby": null,
+      "modifiedon": null,
+      "modifiedby": null
+    },
+    {
+      "name": "Maharashtra",
+      "countryid": 99,
+      "active": 1,
+      "createdon": "2026-12-28 16:05:06",
+      "createdby": null,
+      "modifiedon": null,
+      "modifiedby": null
+    },
+    {
+      "name": "Manipur",
+      "countryid": 99,
+      "active": 1,
+      "createdon": "2026-12-28 16:05:06",
+      "createdby": null,
+      "modifiedon": null,
+      "modifiedby": null
+    },
+    {
+      "name": "Meghalaya",
+      "countryid": 99,
+      "active": 1,
+      "createdon": "2026-12-28 16:05:06",
+      "createdby": null,
+      "modifiedon": null,
+      "modifiedby": null
+    },
+    {
+      "name": "Mizoram",
+      "countryid": 99,
+      "active": 1,
+      "createdon": "2026-12-28 16:05:06",
+      "createdby": null,
+      "modifiedon": null,
+      "modifiedby": null
+    },
+    {
+      "name": "Nagaland",
+      "countryid": 99,
+      "active": 1,
+      "createdon": "2026-12-28 16:05:06",
+      "createdby": null,
+      "modifiedon": null,
+      "modifiedby": null
+    },
+    {
+      "name": "Odisha",
+      "countryid": 99,
+      "active": 1,
+      "createdon": "2026-12-28 16:05:06",
+      "createdby": null,
+      "modifiedon": null,
+      "modifiedby": null
+    },
+    {
+      "name": "Punjab",
+      "countryid": 99,
+      "active": 1,
+      "createdon": "2026-12-28 16:05:06",
+      "createdby": null,
+      "modifiedon": null,
+      "modifiedby": null
+    },
+    {
+      "name": "Rajasthan",
+      "countryid": 99,
+      "active": 1,
+      "createdon": "2026-12-28 16:05:06",
+      "createdby": null,
+      "modifiedon": null,
+      "modifiedby": null
+    },
+    {
+      "name": "Sikkim",
+      "countryid": 99,
+      "active": 1,
+      "createdon": "2026-12-28 16:05:06",
+      "createdby": null,
+      "modifiedon": null,
+      "modifiedby": null
+    },
+    {
+      "name": "Tamil Nadu",
+      "countryid": 99,
+      "active": 1,
+      "createdon": "2026-12-28 16:05:06",
+      "createdby": null,
+      "modifiedon": null,
+      "modifiedby": null
+    },
+    {
+      "name": "Telangana",
+      "countryid": 99,
+      "active": 1,
+      "createdon": "2026-12-28 16:05:06",
+      "createdby": null,
+      "modifiedon": null,
+      "modifiedby": null
+    },
+    {
+      "name": "Tripura",
+      "countryid": 99,
+      "active": 1,
+      "createdon": "2026-12-28 16:05:06",
+      "createdby": null,
+      "modifiedon": null,
+      "modifiedby": null
+    },
+    {
+      "name": "Uttar Pradesh",
+      "countryid": 99,
+      "active": 1,
+      "createdon": "2026-12-28 16:05:06",
+      "createdby": null,
+      "modifiedon": null,
+      "modifiedby": null
+    },
+    {
+      "name": "Uttarakhand",
+      "countryid": 99,
+      "active": 1,
+      "createdon": "2026-12-28 16:05:06",
+      "createdby": null,
+      "modifiedon": null,
+      "modifiedby": null
+    },
+    {
+      "name": "West Bengal",
+      "countryid": 99,
+      "active": 1,
+      "createdon": "2026-12-28 16:05:06",
+      "createdby": null,
+      "modifiedon": null,
+      "modifiedby": null
+    },
+    {
+      "name": "Andaman and Nicobar Islands",
+      "countryid": 99,
+      "active": 1,
+      "createdon": "2026-12-28 16:05:06",
+      "createdby": null,
+      "modifiedon": null,
+      "modifiedby": null
+    },
+    {
+      "name": "Dadra and Nagar Haveli and Daman and Diu",
+      "countryid": 99,
+      "active": 1,
+      "createdon": "2026-12-28 16:05:06",
+      "createdby": null,
+      "modifiedon": null,
+      "modifiedby": null
+    },
+    {
+      "name": "Jammu and Kashmir",
+      "countryid": 99,
+      "active": 1,
+      "createdon": "2026-12-28 16:05:06",
+      "createdby": null,
+      "modifiedon": null,
+      "modifiedby": null
+    },
+    {
+      "name": "Ladakh",
+      "countryid": 99,
+      "active": 1,
+      "createdon": "2026-12-28 16:05:06",
+      "createdby": null,
+      "modifiedon": null,
+      "modifiedby": null
+    },
+    {
+      "name": "Lakshadweep",
+      "countryid": 99,
+      "active": 1,
+      "createdon": "2026-12-28 16:05:06",
+      "createdby": null,
+      "modifiedon": null,
+      "modifiedby": null
+    },
+    {
+      "name": "Puducherry",
+      "countryid": 99,
+      "active": 1,
+      "createdon": "2026-12-28 16:05:06",
+      "createdby": null,
+      "modifiedon": null,
+      "modifiedby": null
+    }
+  ]
+}
