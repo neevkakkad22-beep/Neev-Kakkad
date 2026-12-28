@@ -4,7 +4,8 @@ import dotenv from "dotenv";
 import fs from "fs/promises";
 import path from "path";
 
-dotenv.config({ path: "../.env" });
+
+dotenv.config();
 
 async function exportAccount() {
   let db;
@@ -71,11 +72,7 @@ async function exportAccount() {
       table: "account",
       rows: updatedRows
     };
-   const filePath = path.join(
-      "..",
-      "json files",
-      "option.json"
-    );
+  const filePath = path.join("json files", "state.json");
     await fs.writeFile(
       filePath,
       JSON.stringify(jsonData, null, 2),
