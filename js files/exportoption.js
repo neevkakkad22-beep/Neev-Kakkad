@@ -3,10 +3,9 @@ import mysql from "mysql2/promise";
 import dotenv from "dotenv";
 import fs from "fs/promises";
 import path from "path";
+dotenv.config({ path: "../.env" });
 
-dotenv.config();
-
-async function exportOption() {
+async function exportOption() { 
   let db;
 
   try {
@@ -59,7 +58,11 @@ async function exportOption() {
       rows: updatedRows
     };
 
-    const filePath = path.join("json files", "option.json");
+   const filePath = path.join(
+  "..",
+  "json files",
+  "option.json"
+);
 
     await fs.writeFile(
       filePath,

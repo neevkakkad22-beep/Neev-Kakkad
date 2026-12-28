@@ -4,14 +4,18 @@ import dotenv from "dotenv";
 import fs from "fs/promises";
 import path from "path";
 
-dotenv.config();
+dotenv.config({ path: "../.env" });
 
 async function importOption() {
   let db;
 
   try {
     // Read JSON file
-    const filePath = path.join("json files", "option.json");
+    const filePath = path.join(
+  "..",
+  "json files",
+  "option.json"
+);
 
     const jsonData = JSON.parse(
       await fs.readFile(filePath, "utf8")
