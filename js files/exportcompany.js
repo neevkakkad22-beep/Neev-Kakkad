@@ -4,7 +4,7 @@ import dotenv from "dotenv";
 import fs from "fs/promises";
 import path from "path";
 
-dotenv.config({ path: "../.env" });
+dotenv.config();
 
 async function exportCompany() {
   let db;
@@ -17,7 +17,7 @@ async function exportCompany() {
       database: process.env.MYSQL_DB_NAME
     });
 
-    // Fetch all required columns except id and API token
+    // Fetch all columns except id and publicapiapptoken
     const [rows] = await db.execute(`
       SELECT
         companyname,
@@ -54,7 +54,7 @@ async function exportCompany() {
       FROM company
     `);
 
-    // Current date and time
+    // Get current date and time
     const now = new Date();
 
     const createdOnTime =
@@ -65,7 +65,7 @@ async function exportCompany() {
       String(now.getMinutes()).padStart(2, "0") + ":" +
       String(now.getSeconds()).padStart(2, "0");
 
-    // Modify records before exporting
+    // Update records before export
     const updatedRows = rows.map(row => ({
       ...row,
       createdby: null,
@@ -79,7 +79,6 @@ async function exportCompany() {
     };
 
     const filePath = path.join(
-      "..",
       "json files",
       "company.json"
     );

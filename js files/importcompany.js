@@ -4,24 +4,20 @@ import dotenv from "dotenv";
 import fs from "fs/promises";
 import path from "path";
 
-dotenv.config({ path: "../.env" });
+dotenv.config();
 
 async function importCompany() {
   let db;
 
   try {
-    // Read JSON file
-    const filePath = path.join(
-      "..",
-      "json files",
-      "company.json"
-    );
+    // Read company.json file
+    const filePath = path.join("json files", "company.json");
 
     const jsonData = JSON.parse(
       await fs.readFile(filePath, "utf8")
     );
 
-    // Validate JSON
+    // Validate JSON file
     if (
       jsonData.table !== "company" ||
       !Array.isArray(jsonData.rows)
@@ -35,7 +31,7 @@ async function importCompany() {
       throw new Error("No company records found");
     }
 
-    // Connect to database
+    // Database connection
     db = await mysql.createConnection({
       host: process.env.DB_HOST,
       user: process.env.DB_USER,
@@ -43,10 +39,9 @@ async function importCompany() {
       database: process.env.MYSQL_DB_NAME
     });
 
-    // Start transaction
     await db.beginTransaction();
 
-    // Columns to insert (id and API token excluded)
+    // ID excluded because it is AUTO_INCREMENT
     const columns = [
       "companyname",
       "parentcompanyid",
@@ -82,7 +77,7 @@ async function importCompany() {
     ];
 
     const columnNames = columns
-      .map(column => `\`${column}\``)
+      .map(col => `\`${col}\``)
       .join(", ");
 
     const placeholders = columns
@@ -94,48 +89,39 @@ async function importCompany() {
       VALUES (${placeholders})
     `;
 
-    // Insert all JSON records
+    // Insert all records
     for (const row of rows) {
 
       if (row.companyname == null || row.companyname === "") {
-        console.log("Invalid row found:", row);
-        throw new Error("Required company data is missing");
+        throw new Error("Required company name is missing");
       }
 
-      const values = columns.map(column => {
+      const values = columns.map(col => {
         if (
-          column === "createdby" ||
-          column === "modifiedby"
+          col === "createdby" ||
+          col === "modifiedby"
         ) {
           return null;
         }
 
-        return row[column] ?? null;
+        return row[col] ?? null;
       });
 
       await db.execute(sql, values);
     }
 
-    // Commit transaction
     await db.commit();
 
     console.log("Company data imported successfully!");
     console.log("Total records imported:", rows.length);
 
   } catch (error) {
-
-    if (db) {
-      await db.rollback();
-    }
+    if (db) await db.rollback();
 
     console.log("Import Error:", error.message);
 
   } finally {
-
-    if (db) {
-      await db.end();
-    }
-
+    if (db) await db.end();
   }
 }
 
